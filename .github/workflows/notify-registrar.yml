@@ -1,0 +1,17 @@
+# Push-based Registrar (Zee locked Dec 21 2026): when a KiD.17 release becomes public, tell the central registrar
+# (ZeeCreations/shared-workflows public-registry.yml) so the Vault manifest, Notion rows and public registry move to
+# the new version within minutes, instead of waiting for the daily safety net. v0.2.0 (Dec 22) had no push and sat
+# unregistered until it was dispatched by hand. No code runs here; secrets come from the org (public repo only).
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@d3e06de5b5ba8fb8b90351c7e41ed72e6caa306a # main, pinned
+    with:
+      app: kid17
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
